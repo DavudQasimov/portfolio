@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Davud Qasimov — Cybersecurity Portfolio</title>
+<meta name="claude:search" content="A one-page cybersecurity portfolio for a red team and penetration testing researcher. Visitors scroll past a live 3D storm vortex, a rotating ring of skills, tilting project cards with GitHub and write-up links, verifiable certifications and a working interactive terminal. Dark, stormy look with silver light and red accents, like a hacker personal site or developer portfolio.">
+<meta name="description" content="Davud Qasimov: offensive security, red teaming and penetration testing. Projects, certifications and contact.">
+<meta name="theme-color" content="#05070c">
+<link rel="icon" href="https://davudqasimov.yhub.net/%D0%A1%D0%BD%D0%B8%D0%BC%D0%BE%D0%BA%20%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B0%202026-09-07%20152618.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calm, confident, a little dangerous; a researcher who studies storms by standing in them.
+IDEA: the storm from the motto and the swirl logo; the whole page lives inside it.
+PICTURE: a live 3D particle vortex with eight arms like the logo, lit by lightning, behind everything.
+COLOUR and TYPE: night ink ground, storm silver, white light, one electric red; Archivo wide for display, JetBrains Mono only in the terminal.
+LAYOUT: full-screen hero, then glass panels floating over the storm, one column of strong blocks.
+*/
+:root{
+  color-scheme:dark;
+  --bg:#05070c;--bg2:#0a0e17;--panel:rgba(14,19,30,.62);--panel2:rgba(20,27,42,.72);
+  --line:rgba(201,211,224,.12);--line2:rgba(201,211,224,.22);
+  --ink:#eef2f8;--mute:#9aa6b8;--dim:#6b778a;
+  --silver:#c9d3e0;--red:#ff3d3d;--red2:#ff7a59;--ice:#8fe3ff;
+  --r:18px;--max:1200px;
+  --display:"Archivo",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--display);font-stretch:100%;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:6px}
+
+/* storm canvas and atmosphere */
+#storm{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.nogl #storm{display:none}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(1200px 700px at 70% 30%,rgba(120,140,175,.10),transparent 60%),radial-gradient(900px 600px at 15% 90%,rgba(255,61,61,.07),transparent 60%)}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(5,7,12,0) 0%,rgba(5,7,12,.55) 100%);opacity:var(--veil,0)}
+.flash{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at var(--fx,60%) var(--fy,30%),rgba(190,230,255,.22),transparent 55%);opacity:0;transition:opacity .5s}
+.flash.on{opacity:1;transition:opacity .05s}
+.grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-3%)}100%{transform:translate(0,0)}}
+main,header,footer{position:relative;z-index:3}
+
+/* progress + cursor */
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--red),var(--red2),var(--ice));z-index:60}
+.cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid rgba(238,242,248,.5);border-radius:50%;pointer-events:none;z-index:70;transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s;mix-blend-mode:difference;display:none}
+.cursor.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(255,255,255,.9);border-color:transparent}
+.cur .cursor{display:block}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:14px max(4vw,16px);display:flex;align-items:center;justify-content:space-between;gap:16px;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(5,7,12,.7);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-color:var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:40px;width:auto}
+.links{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.links a{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--mute);font-size:15px;transition:color .2s,background .2s}
+.links a:hover,.links a.on{color:var(--ink);background:rgba(201,211,224,.08)}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:rgba(14,19,30,.6);color:var(--ink);cursor:pointer;place-items:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:transform .3s,background .3s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.nav.open .burger span{background:transparent}
+.nav.open .burger span::before{transform:translateY(6px) rotate(45deg)}
+.nav.open .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+@media (max-width:820px){
+  .burger{display:grid}
+  .links{position:fixed;top:72px;left:12px;right:12px;flex-direction:column;padding:10px;border-radius:var(--r);background:rgba(8,11,18,.94);border:1px solid var(--line2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transform:translateY(-12px);opacity:0;pointer-events:none;transition:.25s}
+  .nav.open .links{transform:none;opacity:1;pointer-events:auto}
+  .links a{font-size:17px;padding:14px 16px}
+}
+
+/* layout */
+.band{padding:clamp(72px,10vw,140px) max(5vw,16px)}
+.wrap{max-width:var(--max);margin:0 auto}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:24px 48px;align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+.head p{margin:0;color:var(--mute);font-size:17px;max-width:46ch}
+h2{font-size:clamp(34px,5.4vw,64px);line-height:1.02;font-weight:800;font-stretch:118%;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h3{font-size:22px;line-height:1.2;margin:0;font-weight:700;font-stretch:110%}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--silver);font-size:14px;margin-bottom:16px}
+.kicker::before{content:"";width:28px;height:1px;background:linear-gradient(90deg,var(--red),transparent)}
+@media (max-width:760px){.head{grid-template-columns:1fr}}
+
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:120px max(5vw,16px) 90px}
+.hero .wrap{width:100%}
+.hero h1{font-size:clamp(38px,6.6vw,96px);line-height:.98;font-weight:900;font-stretch:122%;letter-spacing:-.035em;margin:0 0 28px;max-width:15ch;text-wrap:balance}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.hero h1 .w>span{display:inline-block;transform:translateY(105%);animation:up 1.1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*70ms + .25s)}
+.hero h1 .storm{background:linear-gradient(100deg,#fff 0%,var(--silver) 40%,var(--red2) 75%,var(--red) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes up{to{transform:none}}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--silver);max-width:60ch;margin:0 0 12px}
+.lede b{color:var(--ink);font-weight:700}
+.sub{color:var(--mute);max-width:60ch;margin:0 0 36px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:56px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:600 16px var(--display);text-decoration:none;border:1px solid var(--line2);color:var(--ink);background:rgba(14,19,30,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .25s,background .25s,border-color .25s,box-shadow .25s;cursor:pointer;will-change:transform}
+.btn:hover{border-color:var(--silver)}
+.btn.hot{background:linear-gradient(135deg,var(--red),#d4202c);border-color:transparent;box-shadow:0 10px 40px -10px rgba(255,61,61,.7)}
+.btn.hot:hover{box-shadow:0 14px 50px -8px rgba(255,61,61,.9)}
+.btn svg{width:18px;height:18px;flex:none}
+.stats{display:flex;flex-wrap:wrap;gap:12px}
+.stat{padding:16px 22px;min-width:150px}
+.stat strong{display:block;font-size:clamp(34px,4vw,48px);line-height:1;font-weight:800;font-stretch:120%}
+.stat span{color:var(--mute);font-size:14px}
+.cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:26px;height:42px;border:1px solid var(--line2);border-radius:20px;opacity:.7}
+.cue::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:var(--silver);animation:cue 1.8s infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+@media (max-width:600px){.stat{min-width:0;flex:1 1 0;padding:14px}.cue{display:none}}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+.about .txt{padding:clamp(24px,4vw,44px)}
+.about .txt p{font-size:clamp(18px,1.8vw,22px);line-height:1.5;margin:0 0 18px;color:var(--silver)}
+.about .txt p:last-child{margin:0;color:var(--mute);font-size:17px}
+.facts{padding:clamp(24px,4vw,40px)}
+.facts h3{margin-bottom:18px}
+.facts ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.facts li{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:14px;background:rgba(201,211,224,.04);border:1px solid var(--line)}
+.facts li i{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(255,61,61,.12);color:var(--red2);font-style:normal}
+.facts li i svg{width:18px;height:18px}
+.facts small{display:block;color:var(--dim);font-size:13px}
+@media (max-width:860px){.about{grid-template-columns:1fr}}
+
+/* tilt */
+.tilt{transform-style:preserve-3d;position:relative}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(500px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.09),transparent 40%);opacity:0;transition:opacity .3s}
+.tilt:hover::after{opacity:1}
+
+/* skills ring */
+.ringStage{position:relative;height:clamp(320px,42vw,440px);perspective:1100px;display:grid;place-items:center;touch-action:pan-y;cursor:grab}
+.ringStage:active{cursor:grabbing}
+.ring{position:relative;width:220px;height:150px;transform-style:preserve-3d}
+.sk{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:18px;border-radius:16px;background:linear-gradient(160deg,rgba(28,36,54,.9),rgba(10,14,22,.9));border:1px solid var(--line2);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.sk svg{width:30px;height:30px;color:var(--red2)}
+.sk b{font-size:18px;line-height:1.2;font-weight:700;font-stretch:108%}
+.ringFloor{position:absolute;left:50%;bottom:6%;width:min(640px,90%);height:80px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,61,61,.25),transparent);filter:blur(10px);pointer-events:none}
+.skList{display:none;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.skList .sk{position:relative;inset:auto;min-height:120px}
+.hint{text-align:center;color:var(--dim);font-size:13px;margin-top:4px}
+@media (max-width:600px){.ring{width:170px;height:124px}.sk{padding:14px}.sk b{font-size:16px}}
+.still .ringStage,.still .hint{display:none}.still .skList{display:grid}
+
+/* projects */
+.projects{display:grid;gap:28px}
+.proj{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);overflow:hidden}
+.proj .bar{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line);font:13px var(--mono);color:var(--dim)}
+.dots{display:flex;gap:6px;margin-right:8px}.dots i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.art{position:relative;display:grid;place-items:center;padding:36px;min-height:280px;perspective:800px;border-right:1px solid var(--line);overflow:hidden}
+.art::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--glow,rgba(255,61,61,.28)),transparent);filter:blur(20px);animation:pulse 6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.15);opacity:.7}}
+.logoTile{position:relative;width:min(240px,80%);aspect-ratio:1;display:grid;place-items:center;border-radius:28px;background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(255,255,255,.01));border:1px solid var(--line2);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1);box-shadow:0 40px 80px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.08);animation:float 7s ease-in-out infinite}
+.logoTile img{width:78%;height:auto;max-height:78%;object-fit:contain;transform:translateZ(40px);filter:drop-shadow(0 18px 24px rgba(0,0,0,.55))}
+.logoTile.light{background:linear-gradient(150deg,#f3f5f8,#d9dee6)}
+.logoTile.light img{filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
+@keyframes float{50%{translate:0 -10px}}
+.body{padding:clamp(24px,3.4vw,40px)}
+.tag{color:var(--red2);font-size:14px;font-weight:600;margin:0 0 8px}
+.proj h3{font-size:clamp(28px,3.4vw,40px);font-stretch:118%;font-weight:800;margin-bottom:14px}
+.proj p.d{color:var(--mute);margin:0 0 18px;max-width:62ch}
+.feat{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:10px}
+.feat li{position:relative;padding-left:26px;color:var(--silver)}
+.feat li::before{content:"";position:absolute;left:0;top:.62em;width:14px;height:2px;background:linear-gradient(90deg,var(--red),var(--red2))}
+.feat li b{color:var(--ink);font-weight:600}
+.req{font:13px var(--mono);color:var(--dim);margin:0 0 22px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);text-decoration:none;font-size:15px;font-weight:600;color:var(--ink);background:rgba(201,211,224,.04);transition:background .2s,border-color .2s,transform .2s}
+.chip:hover{background:rgba(201,211,224,.1);border-color:var(--silver);transform:translateY(-2px)}
+.chip.main{background:var(--ink);color:#05070c;border-color:transparent}
+.chip.main:hover{background:#fff}
+.chip svg{width:16px;height:16px;flex:none}
+@media (max-width:860px){.proj{grid-template-columns:1fr}.art{border-right:0;border-bottom:1px solid var(--line);min-height:220px;padding:28px}.logoTile{width:min(200px,60%)}}
+
+/* certs */
+.certGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;margin-bottom:56px}
+.cert{display:flex;flex-direction:column;gap:14px;padding:22px;min-height:190px;text-decoration:none;border-radius:var(--r)}
+.cert:hover{border-color:var(--line2)}
+.cert .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.code{font-size:26px;font-weight:800;font-stretch:120%;line-height:1.05;letter-spacing:-.01em}
+.seal{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(201,211,224,.06);border:1px solid var(--line);color:var(--silver);transition:transform .4s,background .3s,color .3s}
+.cert:hover .seal{transform:rotate(-12deg) scale(1.08);background:var(--red);color:#fff;border-color:transparent}
+.seal svg{width:20px;height:20px}
+.code.long{font-size:21px;line-height:1.15}
+.cert .nm{color:var(--silver);font-size:15px;line-height:1.4;flex:1}
+.cert .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px}
+.cert .ft u{text-decoration:none;color:var(--mute);white-space:nowrap}
+.cert:hover .ft u{color:var(--ink)}
+.young{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--red),var(--red2));width:max-content}
+.road{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px}
+.road .glass{padding:24px}
+.road h3{font-size:18px;margin-bottom:16px;color:var(--silver)}
+.prog{display:grid;gap:12px}
+.prog div{position:relative;overflow:hidden;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,122,89,.35);font-weight:700;font-stretch:115%;font-size:18px}
+.prog div::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,122,89,.18) 50%,transparent 70%);transform:translateX(-100%);animation:shine 2.6s infinite}
+.prog div span{display:block;font-size:12px;color:var(--red2);font-weight:600;font-stretch:100%}
+@keyframes shine{to{transform:translateX(100%)}}
+.path{position:relative;display:flex;flex-wrap:wrap;gap:14px 10px}
+.path span{position:relative;padding:12px 16px;border-radius:12px;border:1px dashed var(--line2);color:var(--silver);font-weight:700;font-stretch:115%}
+.path span::before{content:"";position:absolute;left:50%;top:-5px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--bg2);border:1px solid var(--dim)}
+@media (max-width:760px){.road{grid-template-columns:1fr}}
+
+/* terminal */
+.term{overflow:hidden;box-shadow:0 60px 120px -60px rgba(0,0,0,.9),0 0 0 1px rgba(255,61,61,.05)}
+.term .bar{display:flex;align-items:center;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line);font:13px var(--mono);color:var(--dim)}
+.screen{height:min(440px,60vh);overflow-y:auto;padding:18px 20px;font:14px/1.7 var(--mono);color:#d7dee9;background:rgba(3,5,9,.7);cursor:text}
+.screen p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.screen .c{color:var(--ice)}.screen .e{color:var(--red2)}.screen .g{color:#7ee2a8}.screen .m{color:var(--dim)}
+.screen a{color:var(--ice)}
+.prompt{display:flex;gap:10px;align-items:center;padding:12px 20px;border-top:1px solid var(--line);background:rgba(3,5,9,.85);font:14px var(--mono)}
+.prompt label{color:#7ee2a8;white-space:nowrap}
+.prompt input{flex:1;background:transparent;border:0;outline:0;color:var(--ink);font:16px var(--mono);caret-color:var(--red);min-height:32px}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.keys button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:rgba(14,19,30,.6);color:var(--silver);font:13px var(--mono);cursor:pointer}
+.keys button:hover{color:var(--ink);border-color:var(--silver)}
+@media (max-width:600px){.screen{font-size:13px;padding:14px}.prompt label{display:none}}
+
+/* contact */
+.contact{text-align:center;padding:clamp(40px,7vw,90px) clamp(20px,5vw,60px);overflow:hidden;position:relative}
+.contact h2{font-size:clamp(44px,9vw,120px);font-stretch:125%;font-weight:900;margin-bottom:16px}
+.contact>p{color:var(--mute);max-width:52ch;margin:0 auto 32px;font-size:17px}
+.mail{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:36px}
+.mail a{font-size:clamp(18px,3vw,30px);font-weight:700;font-stretch:110%;text-decoration:none;background:linear-gradient(90deg,var(--ink),var(--ink)) 0 100%/0 2px no-repeat;transition:background-size .4s;overflow-wrap:anywhere}
+.mail a:hover{background-size:100% 2px}
+.copy{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--silver);font:600 13px var(--display);cursor:pointer}
+.copy:hover{color:var(--ink);border-color:var(--silver)}
+.socials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:860px;margin:0 auto}
+.soc{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 12px;border-radius:16px;text-decoration:none;border:1px solid var(--line);background:rgba(201,211,224,.03);transition:transform .3s,border-color .3s,background .3s;font-weight:600;cursor:pointer;color:var(--ink);font-family:var(--display);font-size:16px}
+.soc:hover{border-color:var(--silver);background:rgba(201,211,224,.08)}
+.soc svg{width:28px;height:28px}
+.soc small{color:var(--dim);font-weight:400;font-size:13px}
+@media (max-width:640px){.socials{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);padding:12px 18px;border-radius:999px;background:var(--ink);color:#05070c;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:80}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+footer{padding:40px max(5vw,16px) 48px}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--dim);font-size:14px;border-top:1px solid var(--line);padding-top:28px}
+footer img{height:44px;width:auto;opacity:.85}
+
+html .rv{transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),border-color .3s,background .3s}
+@media (max-width:700px){.glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,14,22,.88)}}
+@media (prefers-reduced-motion:reduce){
+  html .rv{transition:none}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .hero h1 .w>span{animation:none;transform:none}
+  .grain,.art::before,.logoTile,.prog div::after,.cue::after{animation:none}
+}
+</style>
+</head>
+<body>
+<canvas id="storm" aria-hidden="true"></canvas>
+<div class="sky"></div><div class="veil"></div><div class="flash"></div><div class="grain"></div>
+<div class="progress"></div><div class="cursor"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#hero" aria-label="Davud Qasimov, back to top"><img src="https://davudqasimov.yhub.net/%D0%A1%D0%BD%D0%B8%D0%BC%D0%BE%D0%BA%20%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B0%202026-09-07%20152618.png" alt="Davud Qasimov"></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span></button>
+  <ul class="links" id="links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#focus">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#credentials">Certifications</a></li>
+    <li><a href="#terminal-section">Terminal</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="wrap">
+    <h1 id="motto">To keep you safe from the storm, I must become the storm first.</h1>
+    <p class="lede rv" style="--d:.9s"><b>Davud Qasimov</b> · cybersecurity enthusiast focused on red teaming and penetration testing.</p>
+    <p class="sub rv" style="--d:1s">This portfolio tracks my practical training in penetration testing and red teaming: certifications, the projects I built, and the skills I'm developing along the way.</p>
+    <div class="cta rv" style="--d:1.1s">
+      <a class="btn hot mag" href="#contact">Get in touch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn mag" href="#projects">View projects</a>
+    </div>
+    <div class="stats rv" style="--d:1.2s">
+      <div class="stat glass"><strong data-count="10">0</strong><span>certifications earned</span></div>
+      <div class="stat glass"><strong data-count="2">0</strong><span>in progress</span></div>
+      <div class="stat glass"><strong data-count="8">0</strong><span>core skills</span></div>
+    </div>
+  </div>
+  <a class="cue" href="#about" aria-label="Scroll to About"></a>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <div class="head"><div><div class="kicker rv">Who I am</div><h2 class="rv scr">About</h2></div></div>
+    <div class="about">
+      <div class="glass txt rv tilt" data-tilt="4">
+        <p>Building toward a career in cybersecurity, with a focus on red teaming and practical penetration testing, working through certification programs and hands-on labs.</p>
+        <p>This is a personal portfolio to track progress and share what I'm building.</p>
+      </div>
+      <div class="glass facts rv tilt" data-tilt="6" style="--d:.1s">
+        <h3>Quick facts</h3>
+        <ul>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></i><div><small>Focus</small>Red teaming &amp; penetration testing</div></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M7 9v5c0 2 2.5 3 5 3s5-1 5-3V9"/></svg></i><div><small>Hands-on training</small>INE Security</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="focus">
+  <div class="wrap">
+    <div class="head"><div><div class="kicker rv">What I practice</div><h2 class="rv scr">Skills</h2></div><p class="rv">Core areas I'm focused on and actively practicing.</p></div>
+    <div class="rv" id="skillsBox">
+      <div class="ringStage" id="ringStage" aria-hidden="true"><div class="ringFloor"></div><div class="ring" id="ring"></div></div>
+      <p class="hint">Drag to spin</p>
+      <div class="skList" id="skList"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="head"><div><div class="kicker rv">Open source</div><h2 class="rv scr">Projects</h2></div><p class="rv">Tools I built.</p></div>
+    <div class="projects" id="projList"></div>
+  </div>
+</section>
+
+<section class="band" id="credentials">
+  <div class="wrap">
+    <div class="head"><div><div class="kicker rv">Verified</div><h2 class="rv scr">Certifications</h2></div><p class="rv">Earned and in progress, updated as I complete new programs. Each card opens its credential.</p></div>
+    <div class="certGrid" id="certGrid"></div>
+    <div class="road">
+      <div class="glass rv"><h3>In progress</h3><div class="prog"><div>AI-RTA<span>studying now</span></div><div>eAIPT<span>studying now</span></div></div></div>
+      <div class="glass rv" style="--d:.1s"><h3>Planned</h3><div class="path"><span>OSWA</span><span>eWPTX</span><span>CRTO</span><span>OSCP</span><span>OSEP</span><span>OSCE</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="terminal-section">
+  <div class="wrap">
+    <div class="head"><div><div class="kicker rv">Try it</div><h2 class="rv scr">Interactive terminal</h2></div><p class="rv">Type commands below to interact with the system. Try <code style="font-family:var(--mono);color:var(--ice)">help</code> to start.</p></div>
+    <div class="glass term rv">
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span>davud@portfolio:~</div>
+      <div class="screen" id="screen" aria-live="polite"></div>
+      <form class="prompt" id="tform" autocomplete="off"><label for="tin">davud@portfolio:~$</label><input id="tin" aria-label="Terminal command" placeholder="type a command..." spellcheck="false" autocapitalize="off"></form>
+    </div>
+    <div class="keys rv" id="keys"></div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap">
+    <div class="glass contact rv">
+      <h2 class="scr">Let's connect</h2>
+      <p>Feel free to reach out about my projects, certifications, or anything cybersecurity-related.</p>
+      <div class="mail"><a href="mailto:qasimovdavud39@gmail.com">qasimovdavud39@gmail.com</a><button class="copy" data-copy="qasimovdavud39@gmail.com">Copy</button></div>
+      <div class="socials">
+        <a class="soc tilt" data-tilt="10" href="https://www.linkedin.com/in/davud-qasimov"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.61-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-4z"/></svg>LinkedIn<small>davud-qasimov</small></a>
+        <a class="soc tilt" data-tilt="10" href="https://medium.com/@qasimovdavud39"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="7" cy="12" rx="6" ry="6.2"/><ellipse cx="16.6" cy="12" rx="3" ry="5.8"/><ellipse cx="21.6" cy="12" rx="1.2" ry="5.2"/></svg>Medium<small>@qasimovdavud39</small></a>
+        <a class="soc tilt" data-tilt="10" href="https://github.com/DavudQasimov"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub<small>DavudQasimov</small></a>
+        <button class="soc tilt" data-tilt="10" data-copy="etozryx_13553" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.7.2 18.2a19.8 19.8 0 0 0 6 3l1.3-2a12.7 12.7 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4a12.7 12.7 0 0 1-2 1l1.3 2a19.7 19.7 0 0 0 6-3c.5-5.2-.9-9.8-3.5-13.8zM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Discord<small>etozryx_13553 · tap to copy</small></button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><img src="https://davudqasimov.yhub.net/%D0%A1%D0%BD%D0%B8%D0%BC%D0%BE%D0%BA%20%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B0%202026-09-07%20152618.png" alt="Davud Qasimov"><span>© 2026 Davud Qasimov</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const IMG={asrx:"https://davudqasimov.yhub.net/asrx.png",map2doc:"https://user34709.na.imgto.link/public/20260921/map2doc.avif",strobe:"https://user35471.na.imgto.link/public/20260925/2026-09-23-185652-removebg-preview.avif",payloadility:"https://user35471.na.imgto.link/public/20260930/2026-09-30-165705-removebg-preview.avif",cve:"https://user64932.na.imgto.link/public/20261201/714f0818f24151de37df461c-2026-11-29-212238-removebg-preview.avif"};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE=matchMedia('(pointer:fine)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico={
+ gh:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>',
+ doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
+ arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg>',
+ seal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>'
+};
+
+/* ---------- data ---------- */
+const skills=[
+ ['Penetration Testing','<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/>'],
+ ['Red Teaming','<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'],
+ ['Vulnerability Assessment','<path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/>'],
+ ['Network Security','<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7.5l3.5 8.5M17 7.5l-3.5 8.5M7.5 6h9"/>'],
+ ['Web Security','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'],
+ ['Active Directory Security','<rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-5h14v5"/>'],
+ ['Linux','<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9l4 3-4 3M12 15h6"/>'],
+ ['MITRE ATT&CK','<rect x="3" y="3" width="5" height="5"/><rect x="10" y="3" width="5" height="5"/><rect x="17" y="3" width="4" height="5"/><rect x="3" y="10" width="5" height="5"/><rect x="10" y="10" width="5" height="5"/><rect x="3" y="17" width="5" height="4"/>']
+];
+const projects=[
+ {n:'ASRX',img:IMG.asrx,glow:'rgba(180,190,220,.28)',tag:'Active Directory security auditing tool',
+  d:'Automates the AS-REP Roasting attack: finds Active Directory accounts with Kerberos pre-authentication disabled, harvests tickets from the domain controller, and exports hashes ready for Hashcat and John the Ripper.',
+  f:[['','Automatic discovery of vulnerable accounts'],['','Automated TGT ticket harvesting, no manual request crafting'],['','Clean hash export for offline cracking tools']],
+  req:'Impacket, pyasn1',gh:'https://github.com/DavudQasimov/ASRX',
+  more:[['Guide (EN)','https://app.notion.com/p/ASRX-3c7e38fe4d54802ea36bf1b59f892770?source=copy_link'],['Guide (RU)','https://app.notion.com/p/ASRX-ru-3c7e38fe4d548078a2f3fcc323ea0a3b?source=copy_link'],['Guide (AZ)','https://app.notion.com/p/ASRX-az-3c7e38fe4d548068be04fcc2af47bd51?source=copy_link']]},
+ {n:'Map2Doc',img:IMG.map2doc,glow:'rgba(60,190,200,.30)',tag:'One command. Three SMB tools. Auto-generated reports.',
+  d:'Map2Doc is a unified SMB/AD enumeration wrapper that merges NetExec, smbclient, and smbmap into a single command, with automatic live reporting to Markdown or plain text.',
+  f:[['','Unified enumeration via NetExec, smbclient, and smbmap in one command'],['','Automated live reporting, no manual copy-pasting between tools'],['','Full null-session support for early-stage AD reconnaissance']],
+  req:'NetExec, smbclient, smbmap',gh:'https://github.com/DavudQasimov/Map2Doc',
+  more:[['Full Breakdown','https://medium.com/@qasimovdavud39/map2doc-the-swiss-army-knife-for-smb-ad-enumeration-and-why-i-built-it-a62d14f71737']]},
+ {n:'Strobe',img:IMG.strobe,glow:'rgba(255,120,60,.30)',tag:'Hydra & Medusa + Auto Report Generation',
+  d:'Strobe is a high-performance Python-based orchestrator and reporting wrapper around Hydra and Medusa. It unifies execution workflows, normalizes syntax disparities between underlying engines, and automatically builds structured Markdown (.md) or Plain Text (.txt) audit trails.',
+  f:[['Syntax Unification:','Single, uniform command flags map cleanly to both Hydra and Medusa syntax under the hood.'],['Automated Audit Logging:','Every execution attempt logs the target IP, service, command, status code, and standard output.'],['Complex Form Parsing:','Native handling of multi-part HTTP forms (http-post-form, http-get-form) without escaping bugs or parameter drops.']],
+  req:'Python 3.8+, THC-Hydra, Medusa',gh:'https://github.com/DavudQasimov/Strobe',
+  more:[['Full Breakdown','https://medium.com/@qasimovdavud39/deep-dive-into-strobe-redefining-multi-protocol-credential-testing-orchestration-ac1090eae79a']]},
+ {n:'Payloadility',img:IMG.payloadility,glow:'rgba(200,210,230,.24)',tag:'Unified CLI Syntax. 50+ Payloads per Category. No Third-Party Dependencies.',
+  d:'Payloadility is a lightweight, dependency-free Python CLI for generating controlled security-testing payloads. It provides one consistent interface for selecting, filtering, sampling, and encoding payloads for common web-application vulnerability classes.',
+  f:[['Unified CLI Syntax:','One command style for all supported payload categories.'],['50+ Payloads per Category:','XSS, SQLi, LFI, SSTI, command injection, XXE, and open redirect.'],['No Third-Party Dependencies:','Uses only the Python standard library.']],
+  req:'',gh:'https://github.com/DavudQasimov/Payloadility',
+  more:[['Full Breakdown','https://medium.com/@qasimovdavud39/payloadility-a-lightweight-payload-generator-for-authorized-security-testing-ec80d8c4999d']]},
+ {n:'cve-lookup',img:IMG.cve,light:1,glow:'rgba(230,235,245,.22)',tag:'Official NVD Data. Instant CVE Triage. No Third-Party Dependencies.',
+  d:'cve-lookup is a lightweight, dependency-free Python CLI for hunting known vulnerabilities. It turns any software name, version, or CVE ID into a prioritized, color-coded report pulled straight from the official NIST National Vulnerability Database.',
+  f:[['Direct NVD API 2.0:','Search by keyword, version, exact CVE ID, or CPE string.'],['Precision Filtering:','Rank and filter by CVSS severity, score, and publication date.'],['No Third-Party Dependencies:','Uses only the Python standard library.']],
+  req:'',gh:'https://github.com/DavudQasimov/cve-lookup',more:[]}
+];
+const certs=[
+ ['eCPPTv3','Certified Professional Penetration Tester','INE Security',1,'https://certs.ine.com/2321ba17-8d2c-4237-942c-c7302a17a500#acc.Kuc4OC0f'],
+ ['CRTA','Certified Red Team Analyst','CyberWarFare Labs',0,'https://labs.cyberwarfare.live/credential/achievement/6a5734ef8aed14e94c868e3b'],
+ ['WEB-RTA','Certified Web Red Team Analyst','CyberWarFare Labs',0,'https://labs.cyberwarfare.live/credential/achievement/6a578b6d8aed14e94c86cdae'],
+ ['API-RTA','Certified API Red Team Analyst','CyberWarFare Labs',0,'https://labs.cyberwarfare.live/credential/achievement/6a7456608aed14e94c9a59ac'],
+ ['eJPT','Junior Penetration Tester','INE Security',1,'https://certs.ine.com/d1fd01a6-7ce0-46ce-9aa1-18a26e0a2a6f#acc.tlQDcrUL'],
+ ['','Google Cybersecurity Professional Certificate','Google',0,'https://smallpdf.com/file#s=323d611d-49f7-44e8-a8c5-37810827e151'],
+ ['','Ethical Hacker','Cisco Networking Academy',0,'https://www.credly.com/earner/earned/badge/bd1e0cee-e720-4950-a140-ee2b0318523e'],
+ ['C3SA','Certified Cybersecurity Analyst','CyberWarFare Labs',0,'https://labs.cyberwarfare.live/credential/achievement/6af1d820206a82a158434316'],
+ ['','Complete Web Penetration Testing','Red Team Leaders',0,'https://courses.redteamleaders.com/completion/29a1e0ea90d8e58d'],
+ ['CSF','Cloud Security Fundamentals','CyberWarFare Labs',0,'https://labs.cyberwarfare.live/credential/achievement/6b07a2b0ad503cfdbcd07177']
+];
+
+/* ---------- render ---------- */
+const skillCard=([n,p])=>`<div class="sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg><b>${esc(n)}</b></div>`;
+$('#ring').innerHTML=skills.map(skillCard).join('');
+$('#skList').innerHTML=skills.map(skillCard).join('');
+$('#projList').innerHTML=projects.map((p,i)=>`
+<article class="glass proj rv tilt" data-tilt="3">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span>github.com/DavudQasimov/${esc(p.n)}</div>
+  <div class="art" style="--glow:${p.glow}"><div class="logoTile${p.light?' light':''}" data-logo><img src="${p.img}" alt="${esc(p.n)} logo" loading="lazy"></div></div>
+  <div class="body">
+    <p class="tag">${esc(p.tag)}</p>
+    <h3>${esc(p.n)}</h3>
+    <p class="d">${esc(p.d)}</p>
+    <ul class="feat">${p.f.map(([b,t])=>`<li>${b?`<b>${esc(b)}</b> `:''}${esc(t)}</li>`).join('')}</ul>
+    ${p.req?`<p class="req">Requires: ${esc(p.req)}</p>`:''}
+    <div class="acts"><a class="chip main" href="${p.gh}">${ico.gh}View on GitHub</a>${p.more.map(([t,u])=>`<a class="chip" href="${u}">${ico.doc}${esc(t)}</a>`).join('')}</div>
+  </div>
+</article>`).join('');
+$('#certGrid').innerHTML=certs.map(([c,n,iss,y,u],i)=>`
+<a class="glass cert rv tilt" data-tilt="8" href="${u}" style="--d:${(i%3)*.06}s">
+  <div class="top"><div><div class="code${c?'':' long'}">${esc(c||n)}</div>${y?'<span class="young">Youngest holder</span>':''}</div><span class="seal">${ico.seal}</span></div>
+  <div class="nm">${c?esc(n):''}</div>
+  <div class="ft"><span>${esc(iss)}</span><u>Verify ↗</u></div>
+</a>`).join('');
+
+/* ---------- toast + copy ---------- */
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1800)};
+$$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const v=b.dataset.copy;try{await navigator.clipboard.writeText(v);toast('Copied: '+v)}catch(e){toast(v)}}));
+
+/* ---------- nav ---------- */
+const nav=$('#nav'),burger=$('#burger');
+burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+$$('.links a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded','false')}));
+const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+$$('main section[id]').forEach(s=>secIO.observe(s));
+
+/* ---------- motto split ---------- */
+const m=$('#motto');
+m.innerHTML=m.textContent.split(' ').map((w,i)=>`<span class="w"><span style="--i:${i}" class="${/storm/.test(w)?'storm':''}">${esc(w)}</span></span>`).join(' ');
+
+/* ---------- reveal + scramble + counters ---------- */
+const scramble=el=>{if(RM)return;const fin=el.textContent,ch='!<>-_\\/[]{}=+*^?#01';let f=0;const tot=fin.length*2+8;
+ const tick=()=>{el.textContent=fin.split('').map((c,i)=>c===' '?' ':(i<f/2?c:ch[Math.random()*ch.length|0])).join('');if(++f<tot)requestAnimationFrame(tick);else el.textContent=fin};tick()};
+const count=el=>{const n=+el.dataset.count;if(RM){el.textContent=n;return}const t0=performance.now();const s=t=>{const k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(s)};requestAnimationFrame(s)};
+const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');if(el.classList.contains('scr'))scramble(el);el.querySelectorAll('.scr').forEach(scramble);el.querySelectorAll('[data-count]').forEach(count);rvIO.unobserve(el)}),{threshold:.12});
+$$('.rv').forEach(el=>rvIO.observe(el));
+
+/* ---------- tilt ---------- */
+if(FINE&&!RM){
+ $$('.tilt').forEach(el=>{const max=+el.dataset.tilt||6;
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   el.style.transform=`perspective(1000px) rotateX(${(.5-y)*max}deg) rotateY(${(x-.5)*max}deg)`;el.style.setProperty('--gx',x*100+'%');el.style.setProperty('--gy',y*100+'%');
+   const lg=el.querySelector('[data-logo]');if(lg)lg.style.transform=`rotateX(${(.5-y)*18}deg) rotateY(${(x-.5)*24}deg)`});
+  el.addEventListener('pointerenter',()=>{el.style.transition='transform .15s ease-out'});
+  el.addEventListener('pointerleave',()=>{el.style.transition='transform .6s cubic-bezier(.2,.7,.2,1)';el.style.transform='';const lg=el.querySelector('[data-logo]');if(lg)lg.style.transform=''})});
+ $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+ document.documentElement.classList.add('cur');const cur=$('.cursor');let cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
+ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cur.classList.toggle('big',!!e.target.closest('a,button,input'))});
+ const cl=()=>{cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(cl)};cl();
+}
+
+/* ---------- skills ring ---------- */
+const box=$('#skillsBox'),ring=$('#ring'),stage=$('#ringStage');
+if(RM){box.classList.add('still')}else{
+ let ang=0,vel=.12,drag=false,lx=0,vis=false,R=0;
+ const lay=()=>{const w=ring.offsetWidth;R=Math.round(w/2/Math.tan(Math.PI/skills.length))+(innerWidth<600?14:30);[...ring.children].forEach((c,i)=>c.style.transform=`rotateY(${i*360/skills.length}deg) translateZ(${R}px)`)};
+ const ro=new ResizeObserver(lay);ro.observe(ring);
+ new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(stage);
+ stage.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;stage.setPointerCapture(e.pointerId)});
+ stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;ang+=dx*.35;vel=dx*.35});
+ const up=()=>drag=false;stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+ const spin=()=>{if(vis){if(!drag){vel+=(.12-vel)*.03;ang+=vel}ring.style.transform=`translateZ(${-R}px) rotateX(-8deg) rotateY(${ang}deg)`}requestAnimationFrame(spin)};spin();
+}
+
+/* ---------- terminal ---------- */
+const scr=$('#screen'),tin=$('#tin');
+const out=(t,c='')=>{const p=document.createElement('p');if(c)p.className=c;p.textContent=t;scr.appendChild(p);scr.scrollTop=scr.scrollHeight};
+const cmds={
+ help:()=>out('Available commands:\n  bio       Read short background\n  skills    View core technical skills\n  projects  View featured projects\n  certs     List earned certifications\n  roadmap   Certifications in progress and planned\n  contact   Get connection info\n  whoami    Who is at the keyboard\n  clear     Clear terminal screen'),
+ bio:()=>out('Davud Qasimov · Cybersecurity enthusiast focused on red teaming, penetration testing, and Active Directory security.'),
+ skills:()=>out('Core skills: '+skills.map(s=>s[0]).join(', ')+'.'),
+ projects:()=>out([['ASRX','Active Directory security auditing tool automating AS-REP Roasting attacks and ticket harvesting.'],['Map2Doc','Unified SMB/AD enumeration wrapper merging NetExec, smbclient, and smbmap with auto-reporting.'],['Strobe','High-performance Python orchestrator and reporting wrapper around Hydra and Medusa with structured audit trails.'],['Payloadility','Lightweight, dependency-free Python CLI for generating controlled security-testing payloads.'],['cve-lookup','Lightweight, dependency-free Python CLI that turns software names, versions or CVE IDs into prioritized NVD reports.']].map(([a,b])=>`${a.padEnd(13)}${b}`).join('\n')),
+ certs:()=>out(certs.map(c=>`✓ ${c[0]?c[0]+' · '+c[1]:c[1]}${c[3]?'  [youngest holder]':''}`).join('\n'),'g'),
+ roadmap:()=>out('In progress: AI-RTA, eAIPT\nPlanned:     OSWA, eWPTX, CRTO, OSCP, OSEP, OSCE'),
+ contact:()=>out('Email:    qasimovdavud39@gmail.com\nLinkedIn: linkedin.com/in/davud-qasimov\nMedium:   medium.com/@qasimovdavud39\nGitHub:   github.com/DavudQasimov\nDiscord:  etozryx_13553'),
+ whoami:()=>out('guest · but the storm already knows you are here.','m'),
+ sudo:()=>out('Permission denied. Nice try.','e'),
+ ls:()=>out('about.txt  skills/  projects/  certs/  contact.txt'),
+ clear:()=>{scr.innerHTML=''}
+};
+const hist=[];let hi=0;
+const run=raw=>{const v=raw.trim();out('davud@portfolio:~$ '+v,'c');if(!v)return;hist.push(v);hi=hist.length;const k=v.split(/\s+/)[0].toLowerCase();(cmds[k]||(()=>out(`command not found: ${k}. Type help.`,'e')))()};
+$('#tform').addEventListener('submit',e=>{e.preventDefault();run(tin.value);tin.value=''});
+tin.addEventListener('keydown',e=>{
+ if(e.key==='ArrowUp'&&hist.length){e.preventDefault();hi=Math.max(0,hi-1);tin.value=hist[hi]}
+ else if(e.key==='ArrowDown'){e.preventDefault();hi=Math.min(hist.length,hi+1);tin.value=hist[hi]||''}
+ else if(e.key==='Tab'){e.preventDefault();const m=Object.keys(cmds).filter(c=>c.startsWith(tin.value.trim().toLowerCase()));if(m.length===1)tin.value=m[0];else if(m.length)out(m.join('  '),'m')}});
+scr.addEventListener('click',()=>{if(!getSelection().toString())tin.focus({preventScroll:true})});
+$('#keys').innerHTML=['help','bio','projects','certs','roadmap','contact','clear'].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('');
+$('#keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)run(b.dataset.c)});
+out("Welcome to Davud Qasimov's interactive shell v2.0.0");out('Type help to see available commands.','m');
+
+/* ---------- scroll progress ---------- */
+let sp=0;const onScroll=()=>{const h=document.documentElement.scrollHeight-innerHeight;sp=h>0?scrollY/h:0;document.documentElement.style.setProperty('--p',sp.toFixed(4));document.documentElement.style.setProperty('--veil',Math.min(1,scrollY/innerHeight).toFixed(3));nav.classList.toggle('solid',scrollY>20)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ---------- 3D storm ---------- */
+const canvas=$('#storm');
+const startStorm=()=>{
+ if(!window.THREE){document.documentElement.classList.add('nogl');return}
+ let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:true,powerPreference:'high-performance'})}catch(e){document.documentElement.classList.add('nogl');return}
+ const small=innerWidth<700;
+ renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.5:1.75));
+ const scene=new THREE.Scene();
+ const cam=new THREE.PerspectiveCamera(55,1,.1,200);
+ const N=small?9000:22000;
+ const g=new THREE.BufferGeometry();
+ const aR=new Float32Array(N),aT=new Float32Array(N),aY=new Float32Array(N),aS=new Float32Array(N),aC=new Float32Array(N*3),pos=new Float32Array(N*3);
+ const ARMS=8,silver=new THREE.Color('#c9d3e0'),white=new THREE.Color('#ffffff'),red=new THREE.Color('#ff3d3d'),ember=new THREE.Color('#ff7a59'),deep=new THREE.Color('#5d6b85'),c=new THREE.Color();
+ for(let i=0;i<N;i++){
+  const r=Math.pow(Math.random(),1.6)*11+.25;
+  const arm=(i%ARMS)/ARMS*Math.PI*2;
+  const spread=(Math.random()-.5)*(.5+r*.06)+(Math.random()-.5)*.25;
+  aR[i]=r;aT[i]=arm+r*.42+spread;
+  aY[i]=(Math.random()-.5)*(.35+r*.09)*(Math.random()<.85?1:3.2);
+  aS[i]=Math.random()*1.6+.4;
+  const k=Math.min(1,r/11);
+  if(Math.random()<.07){c.copy(Math.random()<.5?red:ember)}else{c.copy(white).lerp(silver,Math.min(1,k*2.2)).lerp(deep,Math.max(0,k-.45)*1.4)}
+  aC[i*3]=c.r;aC[i*3+1]=c.g;aC[i*3+2]=c.b;
+ }
+ g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ g.setAttribute('aR',new THREE.BufferAttribute(aR,1));g.setAttribute('aT',new THREE.BufferAttribute(aT,1));g.setAttribute('aY',new THREE.BufferAttribute(aY,1));g.setAttribute('aS',new THREE.BufferAttribute(aS,1));g.setAttribute('aC',new THREE.BufferAttribute(aC,3));
+ const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  uniforms:{uT:{value:0},uPix:{value:renderer.getPixelRatio()},uFlash:{value:0},uSpin:{value:0}},
+  vertexShader:`attribute float aR;attribute float aT;attribute float aY;attribute float aS;attribute vec3 aC;uniform float uT;uniform float uPix;uniform float uFlash;uniform float uSpin;varying vec3 vC;varying float vA;
+   void main(){float sp=1.6/(0.6+aR*0.55);float a=aT+uT*sp*0.35+uSpin;
+    float r=aR*(1.0+0.04*sin(uT*0.6+aT*3.0));
+    float y=aY+sin(a*2.0+uT*0.8)*0.06*aR - 0.25/(aR+0.35);
+    vec3 p=vec3(cos(a)*r,y,sin(a)*r);
+    vec4 mv=modelViewMatrix*vec4(p,1.0);gl_Position=projectionMatrix*mv;
+    gl_PointSize=aS*uPix*(26.0/-mv.z)*(1.0+uFlash*0.6);
+    vC=aC*(1.0+uFlash*1.4);vA=smoothstep(11.5,4.0,aR)*0.55+0.12;}`,
+  fragmentShader:`varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-0.5);float a=smoothstep(0.5,0.0,d);a*=a;gl_FragColor=vec4(vC,a*vA);}`});
+ const storm=new THREE.Points(g,mat);storm.frustumCulled=false;scene.add(storm);
+ // dust field
+ const D=small?600:1400,dp=new Float32Array(D*3);for(let i=0;i<D;i++){const r=20+Math.random()*50,t=Math.random()*6.283,u=Math.acos(2*Math.random()-1);dp[i*3]=r*Math.sin(u)*Math.cos(t);dp[i*3+1]=r*Math.cos(u);dp[i*3+2]=r*Math.sin(u)*Math.sin(t)}
+ const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(dp,3));
+ const dust=new THREE.Points(dg,new THREE.PointsMaterial({size:.12,color:0x8b97ab,transparent:true,opacity:.6,depthWrite:false}));scene.add(dust);
+ // core glow
+ const cc=document.createElement('canvas');cc.width=cc.height=128;const cx2=cc.getContext('2d'),gr=cx2.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(255,190,170,.55)');gr.addColorStop(.6,'rgba(255,61,61,.12)');gr.addColorStop(1,'rgba(0,0,0,0)');cx2.fillStyle=gr;cx2.fillRect(0,0,128,128);
+ const core=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cc),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));core.scale.set(5,5,1);scene.add(core);
+ // lightning
+ const bolts=new THREE.Group();scene.add(bolts);
+ const boltMat=new THREE.LineBasicMaterial({color:0xcfefff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+ const makeBolt=()=>{while(bolts.children.length){const b=bolts.children.pop();b.geometry.dispose()}
+  const a0=Math.random()*6.283,r0=7+Math.random()*4,pts=[];let p=new THREE.Vector3(Math.cos(a0)*r0,(Math.random()-.3)*3,Math.sin(a0)*r0);const end=new THREE.Vector3(0,0,0);
+  for(let i=0;i<=18;i++){const t=i/18;const q=p.clone().lerp(end,t);if(i&&i<18)q.add(new THREE.Vector3((Math.random()-.5),(Math.random()-.5),(Math.random()-.5)).multiplyScalar(1.1*(1-t)+.2));pts.push(q)}
+  bolts.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),boltMat));
+  const s=Math.floor(4+Math.random()*8),br=[pts[s]];let b=pts[s].clone();for(let i=0;i<6;i++){b=b.clone().add(new THREE.Vector3((Math.random()-.5)*1.4,(Math.random()-.6)*1.2,(Math.random()-.5)*1.4));br.push(b)}
+  bolts.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(br),boltMat));
+  const sv=pts[9].clone().project(cam);const fl=$('.flash');fl.style.setProperty('--fx',((sv.x+1)/2*100)+'%');fl.style.setProperty('--fy',((1-sv.y)/2*100)+'%');fl.classList.add('on');setTimeout(()=>fl.classList.remove('on'),90)};
+ let flash=0,nextBolt=2.5;
+ const size=()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cam.zoom=w<700?.72:1;cam.updateProjectionMatrix()};
+ addEventListener('resize',size);size();
+ let mx=0,my=0,smx=0,smy=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+ const clock=new THREE.Clock();let t=0,running=true;
+ document.addEventListener('visibilitychange',()=>{if(RM)return;running=!document.hidden;if(running){clock.getDelta();loop()}});
+ const place=()=>{smx+=(mx-smx)*.04;smy+=(my-smy)*.04;
+  const tilt=.55+sp*.8, dist=15.5-sp*3, sx=innerWidth>900?3.2:0;
+  cam.position.set(Math.sin(smx*.6)*dist*.25+sx*.0,Math.sin(tilt)*dist+smy*2.4,Math.cos(tilt)*dist);
+  cam.lookAt(0,0,0);storm.position.x=innerWidth>900?4.2*(1-Math.min(1,sp*3)):0;core.position.x=storm.position.x;bolts.position.x=storm.position.x;
+  mat.uniforms.uSpin.value=sp*6;dust.rotation.y=t*.01;
+  canvas.style.opacity=(1-Math.min(.55,sp*1.6)).toFixed(3)};
+ const loop=()=>{if(!running)return;const dt=Math.min(.05,clock.getDelta());t+=dt;mat.uniforms.uT.value=t;
+  nextBolt-=dt;if(nextBolt<=0){makeBolt();flash=1;nextBolt=3.5+Math.random()*5.5}
+  flash=Math.max(0,flash-dt*3.2);boltMat.opacity=flash>0?Math.min(1,flash*1.4)*(Math.random()>.15?1:.3):0;mat.uniforms.uFlash.value=flash*flash;
+  core.material.opacity=.75+flash*.25+Math.sin(t*1.7)*.05;
+  place();renderer.render(scene,cam);requestAnimationFrame(loop)};
+ if(RM){t=12;mat.uniforms.uT.value=t;place();renderer.render(scene,cam);addEventListener('scroll',()=>{place();renderer.render(scene,cam)},{passive:true})}
+ else loop();
+};
+try{startStorm()}catch(e){document.documentElement.classList.add('nogl')}
+}
+</script>
+</body>
+</html>
