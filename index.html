@@ -422,12 +422,12 @@ h2.gl::after{color:var(--ice);animation:sliceB .35s steps(3) 1 both;mix-blend-mo
           <li><i class="lg thm"><img src="tryhackme.png" alt="TryHackMe logo" loading="lazy"></i><div><small>Hands-on training</small>TryHackMe</div></li>
           <li><i class="lg htb"><img src="hackthebox.png" alt="Hack The Box logo" loading="lazy"></i><div><small>Hands-on training</small>Hack The Box</div></li>
           <li><i class="lg cwl"><img src="cyberwarfare-labs.png" alt="CyberWarFare Labs logo" loading="lazy"></i><div><small>Hands-on training</small>CyberWarFare Labs</div></li>
-          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></i><div><small>Role</small>Content Contributor at INE</div></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></i><div><small>Role</small>Community Content Creator at INE</div></li>
         </ul>
       </div>
       <div class="glass role rv tilt" data-tilt="3" style="--d:.15s">
         <div class="badge"><img src="ine.png" alt="INE logo" loading="lazy"></div>
-        <div><small>Role</small><h3>Community Content Contributor</h3><p>INE · creating and sharing security content with the INE community.</p></div>
+        <div><small>Role</small><h3>Community Content Creator</h3><p>INE · creating and sharing security content with the INE community.</p></div>
       </div>
     </div>
   </div>
@@ -638,7 +638,7 @@ const scr=$('#screen'),tin=$('#tin');
 const out=(t,c='')=>{const p=document.createElement('p');if(c)p.className=c;p.textContent=t;scr.appendChild(p);scr.scrollTop=scr.scrollHeight};
 const cmds={
  help:()=>out('Available commands:\n  bio       Read short background\n  skills    View core technical skills\n  projects  View featured projects\n  certs     List earned certifications\n  roadmap   Certifications in progress and planned\n  contact   Get connection info\n  whoami    Who is at the keyboard\n  clear     Clear terminal screen'),
- bio:()=>out('Davud Qasimov · Cybersecurity enthusiast focused on red teaming, penetration testing, and Active Directory security.\nCommunity Content Contributor at INE.'),
+ bio:()=>out('Davud Qasimov · Cybersecurity enthusiast focused on red teaming, penetration testing, and Active Directory security.\nCommunity Content Creator at INE.'),
  skills:()=>out('Core skills: '+skills.map(s=>s[0]).join(', ')+'.'),
  projects:()=>out([['ASRX','Active Directory security auditing tool automating AS-REP Roasting attacks and ticket harvesting.'],['Map2Doc','Unified SMB/AD enumeration wrapper merging NetExec, smbclient, and smbmap with auto-reporting.'],['Strobe','High-performance Python orchestrator and reporting wrapper around Hydra and Medusa with structured audit trails.'],['Payloadility','Lightweight, dependency-free Python CLI for generating controlled security-testing payloads.'],['cve-lookup','Lightweight, dependency-free Python CLI that turns software names, versions or CVE IDs into prioritized NVD reports.']].map(([a,b])=>`${a.padEnd(13)}${b}`).join('\n')),
  certs:()=>out(certs.map(c=>`✓ ${c[0]?c[0]+' · '+c[1]:c[1]}${c[3]?'  [youngest holder]':''}`).join('\n'),'g'),
