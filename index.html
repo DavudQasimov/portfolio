@@ -127,6 +127,9 @@ h3{font-size:22px;line-height:1.2;margin:0;font-weight:700;font-stretch:110%}
 .about .txt{padding:clamp(24px,4vw,44px)}
 .about .txt p{font-size:clamp(18px,1.8vw,22px);line-height:1.5;margin:0 0 18px;color:var(--silver)}
 .about .txt p:last-child{margin:0;color:var(--mute);font-size:17px}
+.about .txt h3{font-size:18px;margin:26px 0 14px;color:var(--ink)}
+.about .txt .feat{margin:0 0 22px}
+.about .txt .feat li{font-size:16px;line-height:1.55}
 .facts{padding:clamp(24px,4vw,40px)}
 .facts h3{margin-bottom:18px}
 .facts ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
@@ -400,8 +403,16 @@ h2.gl::after{color:var(--ice);animation:sliceB .35s steps(3) 1 both;mix-blend-mo
     <div class="head"><div><div class="kicker rv">Who I am</div><h2 class="rv scr">About</h2></div></div>
     <div class="about">
       <div class="glass txt rv tilt" data-tilt="4">
-        <p>Building toward a career in cybersecurity, with a focus on red teaming and practical penetration testing, working through certification programs and hands-on labs.</p>
-        <p>This is a personal portfolio to track progress and share what I'm building.</p>
+        <p>Offensive Security Researcher and Community Content Creator at INE. Cybersecurity enthusiast focused on offensive security, penetration testing, and simulating real-world cyberattacks.</p>
+        <h3>Areas of specialization</h3>
+        <ul class="feat">
+          <li><b>Active Directory Security &amp; Attacks:</b> enumeration, privilege escalation, lateral movement, and domain dominance techniques.</li>
+          <li><b>Threat Emulation &amp; Red Teaming:</b> aligning operations with the MITRE ATT&amp;CK framework, mimicking advanced persistent threat (APT) tactics, techniques, and procedures (TTPs).</li>
+          <li><b>Web Application Penetration Testing:</b> identifying and exploiting common security flaws based on the OWASP Top 10 (for web applications and APIs), including broken access control, injection flaws, and business logic issues.</li>
+          <li><b>Network Penetration Testing:</b> reconnaissance, vulnerability discovery, and exploitation across enterprise environments.</li>
+          <li><b>Security Tools Development:</b> building custom tools for penetration testing, automation, and offensive security operations.</li>
+        </ul>
+        <p>I create educational content and breakdowns on cybersecurity topics and certification preparation, and collaborate with INE on content creation for the tech and cybersecurity community. Open to professional networking, collaboration, and new career opportunities in Penetration Testing and Red Teaming.</p>
       </div>
       <div class="glass facts rv tilt" data-tilt="6" style="--d:.1s">
         <h3>Quick facts</h3>
@@ -411,12 +422,12 @@ h2.gl::after{color:var(--ice);animation:sliceB .35s steps(3) 1 both;mix-blend-mo
           <li><i class="lg thm"><img src="tryhackme.png" alt="TryHackMe logo" loading="lazy"></i><div><small>Hands-on training</small>TryHackMe</div></li>
           <li><i class="lg htb"><img src="hackthebox.png" alt="Hack The Box logo" loading="lazy"></i><div><small>Hands-on training</small>Hack The Box</div></li>
           <li><i class="lg cwl"><img src="cyberwarfare-labs.png" alt="CyberWarFare Labs logo" loading="lazy"></i><div><small>Hands-on training</small>CyberWarFare Labs</div></li>
-          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></i><div><small>Community</small>Content Contributor at INE</div></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></i><div><small>Role</small>Content Contributor at INE</div></li>
         </ul>
       </div>
       <div class="glass role rv tilt" data-tilt="3" style="--d:.15s">
         <div class="badge"><img src="ine.png" alt="INE logo" loading="lazy"></div>
-        <div><small>Community</small><h3>Community Content Contributor</h3><p>INE · creating and sharing security content with the INE community.</p></div>
+        <div><small>Role</small><h3>Community Content Contributor</h3><p>INE · creating and sharing security content with the INE community.</p></div>
       </div>
     </div>
   </div>
