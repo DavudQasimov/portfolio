@@ -547,7 +547,19 @@ const projects=[
  {n:'cve-lookup',img:IMG.cve,light:1,glow:'rgba(230,235,245,.22)',tag:'Official NVD Data. Instant CVE Triage. No Third-Party Dependencies.',
   d:'cve-lookup is a lightweight, dependency-free Python CLI for hunting known vulnerabilities. It turns any software name, version, or CVE ID into a prioritized, color-coded report pulled straight from the official NIST National Vulnerability Database.',
   f:[['Direct NVD API 2.0:','Search by keyword, version, exact CVE ID, or CPE string.'],['Precision Filtering:','Rank and filter by CVSS severity, score, and publication date.'],['No Third-Party Dependencies:','Uses only the Python standard library.']],
-  req:'',gh:'https://github.com/DavudQasimov/cve-lookup',more:[]}
+  req:'',gh:'https://github.com/DavudQasimov/cve-lookup',more:[]},
+ {n:'eJPTv2 Field Guide',img:'eJPT.png',glow:'rgba(230,40,130,.30)',site:'https://ejptv2cheatsheet.vercel.app',tag:'Community study guide for the INE eJPTv2 exam',
+  d:'A one-page field guide for the INE Security eLearnSecurity Junior Penetration Tester (eJPTv2) exam: the four graded domains, the tools used in the labs, and a condensed command cheat sheet.',
+  f:[['Exam domains:','All four graded domains with their weights and objectives.'],['Command cheat sheet:','13 categories, from networking basics to web application attacks, with a filter.'],['Tools and exam day:','12 lab tools explained, plus exam format, voucher timing, results and validity.']],
+  req:'',more:[]},
+ {n:'eCPPTv3 Field Guide',img:'eCPPT.webp',glow:'rgba(245,100,40,.30)',site:'https://ecpptv3cheetsheet.yhub.net',tag:'Community study guide for the INE eCPPTv3 exam',
+  d:'A practical reference for the INE Security Certified Professional Penetration Tester (eCPPTv3) exam: domain weights, condensed cheat sheets, common tools, and what the 24-hour practical exam involves.',
+  f:[['Cheat sheets:','Enumeration, Active Directory, lateral movement, privilege escalation and web attacks.'],['Exam at a glance:','24-hour window, 45 questions, 5 target machines (1 website and 4 Active Directory hosts).'],['Tools and tips:','12 tools with short descriptions, plus exam structure and tips.']],
+  req:'',more:[]},
+ {n:'Cybersecurity Certification Roadmap',img:'cyberseccertroadmap-high-resolution-logo%20(1).png',glow:'rgba(160,200,20,.30)',site:'https://cyberseccertroadmap.vercel.app',tag:'Interactive map of security certifications, Beginner to Expert',
+  d:'An interactive roadmap of cybersecurity certifications from OffSec, Hack The Box, TryHackMe, TCM, INE, GIAC, ISC2, ISACA, CompTIA, EC-Council and cloud vendors, laid out by domain and by level from Beginner to Expert. Data as of December 2026.',
+  f:[['Map and list views:','14 domains across, levels down; click any card for its price, exam format and official link.'],['Filters:','Search by name, provider, level, domain, max price, hands-on only and high demand.'],['Regional demand:','Pick a region to see approximate demand ratings for each certification.']],
+  req:'',more:[]}
 ];
 const certs=[
  ['eCPPTv3','Certified Professional Penetration Tester','INE Security',1,'https://certs.ine.com/2321ba17-8d2c-4237-942c-c7302a17a500#acc.Kuc4OC0f'],
@@ -569,7 +581,7 @@ $('#ring').innerHTML=skills.map(skillCard).join('');
 $('#skList').innerHTML=skills.map(skillCard).join('');
 $('#projList').innerHTML=projects.map((p,i)=>`
 <article class="glass proj rv tilt" data-tilt="3">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span>github.com/DavudQasimov/${esc(p.n)}</div>
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span>${p.site?esc(p.site.replace(/^https?:\/\//,'')):'github.com/DavudQasimov/'+esc(p.n)}</div>
   <div class="art" style="--glow:${p.glow}"><div class="logoTile${p.light?' light':''}${p.dark?' dark':''}" data-logo><img src="${p.img}" alt="${esc(p.n)} logo" loading="lazy"></div></div>
   <div class="body">
     <p class="tag">${esc(p.tag)}</p>
@@ -577,7 +589,7 @@ $('#projList').innerHTML=projects.map((p,i)=>`
     <p class="d">${esc(p.d)}</p>
     <ul class="feat">${p.f.map(([b,t])=>`<li>${b?`<b>${esc(b)}</b> `:''}${esc(t)}</li>`).join('')}</ul>
     ${p.req?`<p class="req">Requires: ${esc(p.req)}</p>`:''}
-    <div class="acts"><a class="chip main" href="${p.gh}">${ico.gh}View on GitHub</a>${p.more.map(([t,u])=>`<a class="chip" href="${u}">${ico.doc}${esc(t)}</a>`).join('')}</div>
+    <div class="acts">${p.gh?`<a class="chip main" href="${p.gh}">${ico.gh}View on GitHub</a>`:''}${p.site?`<a class="chip${p.gh?'':' main'}" href="${p.site}">${ico.arrow}Open live site</a>`:''}${p.more.map(([t,u])=>`<a class="chip" href="${u}">${ico.doc}${esc(t)}</a>`).join('')}</div>
   </div>
 </article>`).join('');
 $('#certGrid').innerHTML=certs.map(([c,n,iss,y,u],i)=>`
@@ -643,7 +655,7 @@ const cmds={
  help:()=>out('Available commands:\n  bio       Read short background\n  skills    View core technical skills\n  projects  View featured projects\n  certs     List earned certifications\n  roadmap   Certifications in progress and planned\n  contact   Get connection info\n  whoami    Who is at the keyboard\n  clear     Clear terminal screen'),
  bio:()=>out('Davud Qasimov · Cybersecurity enthusiast focused on red teaming, penetration testing, and Active Directory security.\nCommunity Content Creator at INE.'),
  skills:()=>out('Core skills: '+skills.map(s=>s[0]).join(', ')+'.'),
- projects:()=>out([['ASRX','Active Directory security auditing tool automating AS-REP Roasting attacks and ticket harvesting.'],['Map2Doc','Unified SMB/AD enumeration wrapper merging NetExec, smbclient, and smbmap with auto-reporting.'],['Strobe','High-performance Python orchestrator and reporting wrapper around Hydra and Medusa with structured audit trails.'],['Payloadility','Lightweight, dependency-free Python CLI for generating controlled security-testing payloads.'],['cve-lookup','Lightweight, dependency-free Python CLI that turns software names, versions or CVE IDs into prioritized NVD reports.']].map(([a,b])=>`${a.padEnd(13)}${b}`).join('\n')),
+ projects:()=>out([['ASRX','Active Directory security auditing tool automating AS-REP Roasting attacks and ticket harvesting.'],['Map2Doc','Unified SMB/AD enumeration wrapper merging NetExec, smbclient, and smbmap with auto-reporting.'],['Strobe','High-performance Python orchestrator and reporting wrapper around Hydra and Medusa with structured audit trails.'],['Payloadility','Lightweight, dependency-free Python CLI for generating controlled security-testing payloads.'],['cve-lookup','Lightweight, dependency-free Python CLI that turns software names, versions or CVE IDs into prioritized NVD reports.'],['eJPT Guide','Field guide for the eJPTv2 exam: domains, tools and a command cheat sheet.'],['eCPPT Guide','Field guide for the eCPPTv3 exam: cheat sheets, tools and exam structure.'],['Cert Roadmap','Interactive map of cybersecurity certifications from Beginner to Expert.']].map(([a,b])=>`${a.padEnd(13)}${b}`).join('\n')),
  certs:()=>out(certs.map(c=>`✓ ${c[0]?c[0]+' · '+c[1]:c[1]}${c[3]?'  [youngest holder]':''}`).join('\n'),'g'),
  roadmap:()=>out('In progress: AI-RTA, eAIPT\nPlanned:     OSWA, eWPTX, CRTO, OSCP, OSEP, OSCE'),
  contact:()=>out('Email:    qasimovdavud39@gmail.com\nLinkedIn: linkedin.com/in/davud-qasimov\nMedium:   medium.com/@qasimovdavud39\nGitHub:   github.com/DavudQasimov\nDiscord:  etozryx_13553'),
